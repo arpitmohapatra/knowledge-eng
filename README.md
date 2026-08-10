@@ -67,6 +67,17 @@ skills/graph-loop/
 npx skills-ref validate ./skills/graph-loop
 ```
 
+## Security
+
+`scripts/verify.py` runs acceptance-criteria commands via shell — that's
+the point, it's the hard gate that checks your build/test/lint commands
+for real. Those commands come from `.graph-loop/state.json`, which the
+skill itself writes from criteria you approve in phase 3, so the trust
+boundary is the same as a `Makefile` or a `package.json` `scripts` entry,
+not untrusted input. Don't point it at a state file from someone else's
+run, and don't put secrets in your criteria commands — `verdict.json`
+stores their output verbatim. `.graph-loop/` is git-ignored by default.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

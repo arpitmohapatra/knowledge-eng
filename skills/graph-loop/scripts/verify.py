@@ -7,6 +7,15 @@ subprocess, captures exit code + output, and writes .graph-loop/verdict.json.
 This is the one place in the loop that cannot lie: a criterion is "passed"
 only if its command actually exited 0.
 
+Trust model: commands come from .graph-loop/state.json, which the graph-loop
+skill itself writes from criteria the user approved in phase 3 — same trust
+boundary as a Makefile or a package.json "scripts" entry, not untrusted
+external input. Run this only against state you (or your agent session)
+generated; don't point --dir at a state file from an untrusted source.
+verdict.json stores captured command output verbatim — avoid criteria
+commands that print secrets, and keep .graph-loop/ out of version control
+(see .gitignore).
+
 Usage:
   verify.py [--dir .graph-loop] [--timeout 120]
 
