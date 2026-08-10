@@ -19,7 +19,7 @@ the graph, and run it.
 ## Install
 
 ```
-npx skills add <owner>/knowledge-eng
+npx skills add arpitmohapatra/knowledge-eng
 ```
 
 This installs the `graph-loop` skill (from `skills/graph-loop/`) into your
