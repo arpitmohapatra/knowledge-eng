@@ -160,6 +160,20 @@ concrete next steps (fill in `.env`, install command if skipped, run
 command). Print this summary directly to the user — don't make them open
 the file to learn whether the sanity run passed.
 
+## Trust model
+
+Phase 3's approval covers the **spec** (tool registry, guardrails, verify
+step, risk/recovery table) — not a line-by-line review of the generated
+code. The task description is free text that flows directly into phase 4's
+codegen; nothing between approval and phase 5's sanity-run inspects the
+generated files for drift from the approved spec before executing them.
+Same trust boundary as running `npm create` or a scaffolding CLI on a task
+description you didn't fully vet: treat the task description as trusted
+input, same as you would code you're about to run locally. For a task
+description from an untrusted source (e.g. pasted from an external ticket
+or issue), read the generated code in the output directory before running
+it, or pass `--no-run` and review first.
+
 ## Honesty rules
 
 - Never report a sanity-run as passing without a real captured exit code
