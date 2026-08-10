@@ -1,3 +1,7 @@
 .graph-loop/
+harness-out/
+harness_out/
+.env
 __pycache__/
 *.pyc
+node_modules/
